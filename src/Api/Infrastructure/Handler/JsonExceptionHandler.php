@@ -4,19 +4,16 @@ declare(strict_types=1);
 
 namespace App\Api\Infrastructure\Handler;
 
-use Exception;
 use Gacela\Router\Entities\JsonResponse;
+use Throwable;
 
 final class JsonExceptionHandler
 {
-    public function __invoke(Exception $exception): string
+    public function __invoke(Throwable $throwable): JsonResponse
     {
-        http_response_code(500);
+        // The client never sees internal details, so the log has to.
+        error_log("Uncaught {$throwable}");
 
-        // Never leak internal exception details to API clients.
-        return (string)new JsonResponse(
-            ['error' => 'Internal Server Error'],
-            ['Access-Control-Allow-Origin: *'],
-        );
+        return new JsonResponse(['error' => 'Internal Server Error'], status: 500);
     }
 }

@@ -9,13 +9,8 @@ use Gacela\Router\Exceptions\NotFound404Exception;
 
 final class JsonNotFoundHandler
 {
-    public function __invoke(NotFound404Exception $exception): string
+    public function __invoke(NotFound404Exception $exception): JsonResponse
     {
-        http_response_code(404);
-
-        return (string)new JsonResponse(
-            ['error' => 'Not Found'],
-            ['Access-Control-Allow-Origin: *'],
-        );
+        return new JsonResponse(['error' => 'Not Found'], status: 404);
     }
 }

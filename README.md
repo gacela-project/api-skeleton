@@ -39,17 +39,18 @@ composer serve
 | GET    | `/{name}`       | Greets the name from the path, e.g. `/bob`     |
 | GET    | `/static`       | Returns a plain static page                    |
 
-CORS headers are applied globally through `CorsMiddleware`
-(see `src/Api/Infrastructure/Middleware`).
+CORS headers are applied globally through `CorsMiddleware`, which also answers
+`OPTIONS` preflights (see `src/Api/Infrastructure/Middleware`).
 
 ### Error handling
 
-Unmatched routes and uncaught exceptions return JSON instead of empty HTML,
-via the handlers in `src/Api/Infrastructure/Handler`:
+Unmatched routes, wrong methods and uncaught errors return JSON instead of empty
+HTML, via the handlers in `src/Api/Infrastructure/Handler`:
 
 ```json
 { "error": "Not Found" }             // 404
-{ "error": "Internal Server Error" } // 500 (details never leaked)
+{ "error": "Method Not Allowed" }    // 405 (with an Allow header)
+{ "error": "Internal Server Error" } // 500 (details go to the PHP error log)
 ```
 
 ## Architecture
