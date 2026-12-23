@@ -24,6 +24,7 @@ $files = [
     '/src/Api/Infrastructure/Controller/HealthController.php',
     '/src/Api/Infrastructure/Controller/HelloController.php',
     '/src/Api/Infrastructure/Handler/JsonExceptionHandler.php',
+    '/src/Api/Infrastructure/Handler/JsonMethodNotAllowedHandler.php',
     '/src/Api/Infrastructure/Handler/JsonNotFoundHandler.php',
     '/src/Api/Infrastructure/Middleware/CorsMiddleware.php',
     '/src/Api/Infrastructure/Plugin/ApiRoutesPlugin.php',
