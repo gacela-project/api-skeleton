@@ -18,6 +18,15 @@ final class CorsMiddleware implements MiddlewareInterface
         header('Access-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE, OPTIONS');
         header('Access-Control-Allow-Headers: Content-Type, Authorization');
 
-        return (string)$next($request);
+        if ($request->isMethod(Request::METHOD_OPTIONS)) {
+            http_response_code(204);
+
+            return '';
+        }
+
+        /** @var string $response */
+        $response = $next($request);
+
+        return $response;
     }
 }
