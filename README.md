@@ -5,16 +5,16 @@ A minimal, production-ready starting point for building APIs with
 
 ## Requirements
 
-- PHP >= 8.1
+- PHP >= 8.3
 - Composer
 
 ## Stack
 
 | Package                        | Version |
 |--------------------------------|---------|
-| `gacela-project/gacela`        | ^1.19   |
-| `gacela-project/router`        | ^0.13   |
-| `gacela-project/container`     | ^0.10   |
+| `gacela-project/gacela`        | ^2.9    |
+| `gacela-project/router`        | ^0.15   |
+| `gacela-project/container`     | ^2.3    |
 
 ## Usage / Development
 
