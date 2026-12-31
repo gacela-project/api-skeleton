@@ -5,7 +5,7 @@
     "require": {
         "php": ">=8.3",
         "gacela-project/gacela": "^2.9",
-        "gacela-project/router": "^0.15",
+        "gacela-project/router": "^0.16",
         "gacela-project/container": "^2.3"
     },
     "require-dev": {
